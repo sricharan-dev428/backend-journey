@@ -1,3 +1,14 @@
+Day 14: 10/22–11/07/2026
+Phase 0 (Maven) — migrated java-practice to Maven layout (src/main/java, target/,
+target/ in .gitignore); classpath = where java searches, -cp target/classes to run;
+convention over configuration; ~/.m2 shared cache; coordinates; transitive deps
+(1 declared → 9 jars); test scope = which classpath, not whether downloaded — proved
+by importing JUnit into main code → compile error. Patched JDK (eMudhra CVE).
+Weak: predicted jars in project folder and didn't flag mismatch vs output; reported
+JDK updated when output still said 21.0.11; commit msg said JUnit 5, pom says 6.1.3.
+Same root: intent over what's written. Session dragged 16 days — no closure between sittings.
+Next: first JUnit test — new Config(url, -1) throws IllegalArgumentException.
+
 Day 13: 10/13-14/2026
 Phase 1 (Core Java) — finished readConfig end to end; exceptions closed.
 Retrieval: the two checked/unchecked axes came back cold after being deferred
