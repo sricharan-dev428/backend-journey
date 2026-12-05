@@ -1,5 +1,4 @@
 import java.net.URI;
-
 public class Config {
     private final String url;
     private final int port;
