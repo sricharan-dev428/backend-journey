@@ -38,4 +38,43 @@ class ConfigTest {
             () -> new Config("postgres://localhost:5432/mydb", 0));
     }
 
+    @Test
+    void rejectEmptyUrl(){
+        assertThrows(IllegalArgumentException.class,
+            () -> new Config("",5432)
+        );
+    }
+
+    @Test
+    void rejectBlankUrl()
+    {
+        assertThrows(IllegalArgumentException.class,
+            ()-> new Config("   ",5432)
+        );
+    }
+
+    @Test
+    void rejectNullUrl()
+    {
+        assertThrows(IllegalArgumentException.class,
+            ()-> new Config(null,5432)
+        );
+    }
+
+    @Test
+    void rejectMalformedUrl()
+    {
+        assertThrows(IllegalArgumentException.class,
+            ()-> new Config("postgres://local host/mydb",5432)
+        );
+    }
+
+    @Test
+    void acceptValidUrl() {
+        String url = "postgres://localhost:5432/mydb";
+        Config c=new Config(url,5432);
+  
+        assertEquals(url,c.getUrl());
+    }    
+
 }
